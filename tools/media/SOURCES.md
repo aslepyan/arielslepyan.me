@@ -53,3 +53,16 @@ public at tactilearena.github.io). Times are seconds into the source.
 
 A foam-brain highlight from ACTS Supplementary Video 8 is ready outside the repository as an
 alternative to `hl_xampling.mp4`; it is not on the page.
+
+## Playback-speed labels
+
+Videos shown slower than real time carry a small "N× slower" label, drawn by the page over the video (`speed` and `speedCorner` in `src/content.mjs`); the video files are unchanged. Factors were checked at the source:
+
+| Video | Label | How it was verified |
+|---|---|---|
+| `tactile_arena.mp4` | 66× slower | `TA/site_tools/make_sampling.py` writes one board frame per video frame at 15 fps (default start 34.95 s, board 2, 300 frames; the site's frames match a re-render exactly). Those 300 board frames span 0.304 s in `rat4_0224.npz` (mean period 1.012 ms, 988 Hz): 988 / 15 = 65.9. |
+| `hl_arena.mp4` | 4× slower | `TA/site_tools/make_hero.py` default `slow = 0.25`; `hero.mp4` has 336 frames = (36.35 − 33.55 s) / 0.25 × 30 fps. |
+| `hl_xampling.mp4` | 128× slower | The OpenTac Xampling page: "Two 30 cm tennis-ball drops at 128× slow motion". |
+| `dtmf.mp4` | 4.7× slower | `render_dtmf.py` shows frames 362–785 of trial 1 (all_times = 2.5 ms per frame, 1.06 s) over 5.0 s. |
+
+Not labelled: `relacs.mp4` (its log has no timestamps; the per-frame timings suggest roughly 17–31× slower, so no exact factor), `acts.mp4` (Supplementary Video 11 at 1.5×; the speed of Video 11 itself is not documented), and the loops shown in real time or of unknown speed (`hl_opentac.mp4` real time; `corl_demo.mp4`, `lc3axis.mp4`, `plantar_insoles.mp4`, `pcb_watch.mp4`).

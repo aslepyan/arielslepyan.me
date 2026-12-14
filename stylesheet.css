@@ -221,6 +221,21 @@ table.bio { width: 100%; border-spacing: 0; }
 .highlight figcaption { font-size: 13px; line-height: 1.35; color: #444; margin-top: 6px; }
 .highlight figcaption a { font-size: 13px; white-space: nowrap; }
 
+/* Playback-speed label over slow-motion videos */
+.speed-wrap { position: relative; display: block; width: max-content; max-width: 100%; margin: 0 auto; line-height: 0; }
+.highlight .speed-wrap { width: auto; }
+.speed { position: absolute; padding: 2px 4px; border-radius: 3px; background: rgba(0, 0, 0, 0.55); color: #fff;
+  font: 10px/1.2 'Lato', Verdana, Helvetica, sans-serif; letter-spacing: 0.02em; white-space: nowrap; pointer-events: none; }
+.speed-tl { top: 4px; left: 4px; }
+.speed-tr { top: 4px; right: 4px; }
+.speed-bl { bottom: 4px; left: 4px; }
+.speed-br { bottom: 4px; right: 4px; }
+.paper.compact .speed { padding: 1px 3px; font-size: 9px; }
+.paper.compact .speed-tl { top: 3px; left: 3px; }
+.paper.compact .speed-tr { top: 3px; right: 3px; }
+.paper.compact .speed-bl { bottom: 3px; left: 3px; }
+.paper.compact .speed-br { bottom: 3px; right: 3px; }
+
 /* Rows of news and papers */
 table.rows { width: 100%; border-spacing: 0 10px; border-collapse: separate; }
 tr.hl > td { background-color: #ffffd0; }
@@ -297,6 +312,8 @@ footer p, footer a { font-size: small; }
   .paper.compact .paper-img { width: 30%; padding: 8px 6px; }
   .page .thumb.small { width: 100%; max-width: 110px; }
 
+  .page .paper:not(.compact) .speed-wrap { width: 100%; max-width: 360px; }
+  .page .paper.compact .speed-wrap { width: 100%; max-width: 110px; }
   table.patents { width: calc(100% - 12px); margin: 4px 6px 0 6px; }
   .course-row { flex-direction: column; gap: 10px; }
   .course-media { order: -1; flex: none; align-self: center; width: 100%; max-width: 340px; }

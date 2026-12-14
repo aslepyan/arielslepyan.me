@@ -6,14 +6,16 @@
 // Videos load only when scrolled into view, pause when off screen, and stay on their
 // poster for visitors who ask for reduced motion. Add `play: 'hover'` to play on hover only.
 
+// Videos shown slower than real time carry `speed` (e.g. '66&times; slower', verified against the recording's
+// frame rate; see tools/media/SOURCES.md) and `speedCorner` (tl, tr, bl, br): a small label drawn over the video.
 export const imagePaths = {
   profilePhoto: 'images/web/profile.jpg',
   profilePhotoFull: 'images/ArielSlepyan_Picture.jpg',
 
   // Research highlights (short loops below the biography)
-  highlightAdaptive: { video: 'images/web/hl_xampling.mp4', poster: 'images/web/hl_xampling.jpg' },
+  highlightAdaptive: { video: 'images/web/hl_xampling.mp4', poster: 'images/web/hl_xampling.jpg', speed: '128&times; slower', speedCorner: 'tr' },
   highlightOpenTac: { video: 'images/web/hl_opentac.mp4', poster: 'images/web/hl_opentac.jpg' },
-  highlightArena: { video: 'images/web/hl_arena.mp4', poster: 'images/web/hl_arena.jpg' },
+  highlightArena: { video: 'images/web/hl_arena.mp4', poster: 'images/web/hl_arena.jpg', speed: '4&times; slower', speedCorner: 'br' },
 
   newsNER: 'images/web/news_ner_2025.jpg',
   newsISCAS: 'images/web/news_iscas_2025.jpg',
@@ -40,10 +42,10 @@ export const imagePaths = {
   newsPapers2026: 'images/web/news_spts.jpg',
 
   researchOpenTac: 'images/web/opentac.jpg',
-  researchTactileArena: { video: 'images/web/tactile_arena.mp4', poster: 'images/web/tactile_arena.jpg' },
+  researchTactileArena: { video: 'images/web/tactile_arena.mp4', poster: 'images/web/tactile_arena.jpg', speed: '66&times; slower', speedCorner: 'tl' },
   researchAdaptive: { video: 'images/web/acts.mp4', poster: 'images/web/acts.jpg' },
   researchSPTS: 'images/web/spts.jpg',
-  researchDTMF: { video: 'images/web/dtmf.mp4', poster: 'images/web/dtmf.jpg' },
+  researchDTMF: { video: 'images/web/dtmf.mp4', poster: 'images/web/dtmf.jpg', speed: '4.7&times; slower', speedCorner: 'bl' },
   researchReview: 'images/web/review.jpg',
   researchHybridHand: 'images/web/hybrid_hand.jpg',
   researchReLACS: { video: 'images/web/relacs.mp4', poster: 'images/web/relacs.jpg', play: 'hover' },

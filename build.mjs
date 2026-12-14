@@ -66,7 +66,10 @@ function media(key, alt, { cls = '', eager = false, hover = false } = {}) {
   }
   const [w, h] = imageSize(m.poster);
   const play = (hover || m.play === 'hover') ? ' data-play="hover"' : '';
-  return `<video class="loop${cls ? ' ' + cls : ''}" src="${m.video}" muted loop playsinline preload="none" poster="${m.poster}"${play} width="${w}" height="${h}" aria-label="${altText}"></video>`;
+  const label = m.speed ? `${altText} (played ${m.speed} than real time)` : altText;
+  const video = `<video class="loop${cls ? ' ' + cls : ''}" src="${m.video}" muted loop playsinline preload="none" poster="${m.poster}"${play} width="${w}" height="${h}" aria-label="${label}"></video>`;
+  // Slow-motion label: an HTML overlay, so the video file itself is unchanged.
+  return m.speed ? `<span class="speed-wrap">${video}<span class="speed speed-${m.speedCorner || 'tr'}" aria-hidden="true">${m.speed}</span></span>` : video;
 }
 
 const toggleButton = (id, target, label) => `<p class="toggle-wrap"><button id="${id}" class="toggle-button" data-target="${target}" data-label="${label}" hidden></button></p>`;
