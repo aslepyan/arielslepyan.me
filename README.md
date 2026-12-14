@@ -25,7 +25,7 @@ python3 -m http.server 8000                            # then open http://localh
 
 - Originals stay in `images/` (old links keep working). The page uses small copies in `images/web/`.
 - A media entry is either `'images/web/x.jpg'` or `{ video: 'images/web/x.mp4', poster: 'images/web/x.jpg' }`.
-  Add `play: 'hover'` for videos that should play only on hover (used for the smaller rows).
+  Videos in the smaller publication rows always play on hover only; add `play: 'hover'` to do the same elsewhere.
 - Videos (`preload="none"`) download only when scrolled near, pause off screen, and stay on the poster for visitors
   who ask for reduced motion.
 - [`tools/media/prepare_images.py`](tools/media/prepare_images.py) makes the resized stills

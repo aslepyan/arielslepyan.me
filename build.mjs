@@ -56,7 +56,7 @@ const stripTags = s => String(s).replace(/<[^>]+>/g, '').replace(/&dagger;/g, ''
 const join = (parts, sep) => parts.filter(Boolean).join(sep);
 
 // One image or looping video. `cls` styles it; `eager` skips lazy loading (top of page).
-function media(key, alt, { cls = '', eager = false } = {}) {
+function media(key, alt, { cls = '', eager = false, hover = false } = {}) {
   const m = imagePaths[key];
   if (!m) throw new Error(`No media for key "${key}"`);
   const altText = attr(stripTags(alt));
@@ -65,7 +65,7 @@ function media(key, alt, { cls = '', eager = false } = {}) {
     return `<img src="${m}" alt="${altText}" width="${w}" height="${h}"${cls ? ` class="${cls}"` : ''}${eager ? '' : ' loading="lazy"'} decoding="async">`;
   }
   const [w, h] = imageSize(m.poster);
-  const play = m.play === 'hover' ? ' data-play="hover"' : '';
+  const play = (hover || m.play === 'hover') ? ' data-play="hover"' : '';
   return `<video class="loop${cls ? ' ' + cls : ''}" src="${m.video}" muted loop playsinline preload="none" poster="${m.poster}"${play} width="${w}" height="${h}" aria-label="${altText}"></video>`;
 }
 
@@ -145,7 +145,7 @@ function compactRow(item, hidden, rowClass) {
   const id = item.selected ? '' : ` id="${item.id}"`;
   return `
     <tr class="${cls}"${id}>
-      <td class="paper-img">${media(item.imageKey, item.title, { cls: 'thumb small' })}</td>
+      <td class="paper-img">${media(item.imageKey, item.title, { cls: 'thumb small', hover: true })}</td>
       <td class="paper-text">
         ${titleHTML(item)}
         <br>${item.authors}
