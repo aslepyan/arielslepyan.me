@@ -1,0 +1,50 @@
+# Where each image and loop in `images/web/` comes from
+
+All are cut from real recordings or from figures in the published papers and project
+pages. Nothing is synthesized. Paths: `M` = OneDrive (MIT), `J` = OneDrive (Johns Hopkins),
+`OT` = the OpenTac site repository (`~/GitHub/opentac/docs/assets`, public at opentac.github.io),
+`TA` = the TactileArena site repository (`~/GitHub/tactilearena.github.io/docs/assets`,
+public at tactilearena.github.io). Times are seconds into the source.
+
+## Research highlights (480×320, shown at about 230×154)
+
+| File | Source | What it shows |
+|---|---|---|
+| `hl_opentac.mp4` | Re-rendered from the raw take `M/Arduino/stm_test/tactile_imu_fast_cfg/recordings/20260911_192055_demo` (phone video + `tactile1.npz`, 9×9 skin at ~369 Hz) with `opentac_sidebyside.py --start 44.2 --end 49.6 --rotate 90 --lw 16`, so the shear arrows stay visible when small. Camera crop 960×1920, map 1920×1920. Real time. | A thumb presses the skin twice. Color is the measured pressure per taxel; arrows are the shear estimated per bump. The map goes dark between presses because the thumb lifts (the raw signal drops to baseline at 46.75–47.25 s). Same take as the public `OT/loops/real_sensor.mp4`. |
+| `hl_arena.mp4` | `TA/loops/hero.mp4`, 4.0–9.0 s, a 1076×538 window that follows the rat (x = 844 − 169 t), padded to 3:2 with the video's background color. | Public project-page footage: measured paw contacts drawn at each paw and fading over time. |
+| `hl_xampling.mp4` | `OT/loops/xampling.mp4` (public), whole 7.2 s loop. Each trial's video (560×280 crop) is kept beside its own map: raster trial and map on top (67 scans/s), adaptive-sampling trial and map below (M = 32, 996 updates/s). Source is 128× slow motion. | Two drops of a ball on an OpenTac skin. The raster map stays empty; the adaptive map shows the sampled taxels and the impact. |
+
+## Selected work (400×300) and other rows (240×180)
+
+| File | Source |
+|---|---|
+| `opentac.jpg` | `OT/photos/skins.jpg`, crop (300, 60, 1420, 900). |
+| `acts.jpg` | ACTS arXiv v3 (public), Fig. 10A–B (page 17, rendered at 200 dpi): the UR5e setup and the cumulative pressure map of the ball tracing "N". The panel letter is blanked. |
+| `spts.jpg` | Front and back photos of the 10×10 Single-Pixel Tactile Skin from the paper figure deck (`J/compressive_tactile_sensor/recon/Figures/SPTS figures.pptx`, media `image44.jpeg` and `image43.jpeg`). Static on purpose: the published supplementary movies pair the physical footage with reconstructions from other recordings, so they are not used as "contact + reconstruction". |
+| `dtmf.mp4` | Drawn by `tools/media/render_dtmf.py` from the paper's robot-press data (`J/DTMF Sensor/Fall 2023/DTMF_all_files/saved_data_ROBOT/tennis_ball_aDTMF.mat`, trial 1): the 32 recorded tone magnitudes at their carrier frequencies (rows blue, columns red), a photo of the 16×16 sensor (paper Fig. 3), and the row × column projection of the magnitudes. About 0.2× real time. |
+| `relacs.mp4` | Rebuilt from the UR5e hardware logs behind ReLACS Fig. 7 (line press, learned sampler, M = 120 of 1,024): sampled taxels (blue, with measured values) and the on-device reconstruction, about 20× slow. |
+| `dcc_2025.jpg` | DCC 2025 poster (`J/DCC_poster_v3.pdf`), Results C: binary sampling mask and reconstruction of an "X" (same data as ACTS Fig. 3B). |
+| `tactile_arena.mp4` | `TA/loops/sampling.mp4`, center 512×384 crop, nearest-neighbor scaling so taxels stay square. The adaptive sampling pattern: sparse probes everywhere, dense measurements around the paws. |
+| `corl_demo.mp4` | `M/GitHub/OpenTactileCAD/opentac_video/library/corl/source_side_by_side/side_by_side_UMI.mp4`, 33.5–40.5 s; the two finger maps (x 0–224 and 2144–2368) are kept beside a 992 px camera crop. Public as `OT/loops/umi_ball.mp4`. |
+| `opentactilecad.mp4` | Flip-book of `M/GitHub/OpenTactileCAD/figure_opentac_cad`: each robot part with its sensorized surface in orange (`A_inputs_stl/*_v1.png`), then the KiCad render of the board that was fabricated for it (`A_outputs_pcb/*_iso.png`): UMI finger → 174 taxels, LEAP fingertip → 80, Unitree B2 foot → 434, Robotiq pad → 153. These are panel A of the OpenTac paper's CAD figure. |
+| `opentac_workshop.jpg` | `OT/loops/bump_principle.jpg` (render of the sensor layers), cropped. |
+| `fingertip.jpg` | `J/Biomemitic_Fingertip_Paper/intro1_2.png` (paper Figure 1), crop (169, 20, 866, 570). |
+| `plantar_mocap.jpg` | `images/plantar_mocap.jpg` (already on the site), cropped below the walking participant's head; labels kept. |
+| `lc3axis.mp4`, `pcb_watch.mp4` | The site's former GIFs, re-encoded (the watch GIF was 13 MB, now 181 kB). |
+| Other stills | `tools/media/prepare_images.py` (originals in `images/`). |
+
+## News
+
+| File | Source |
+|---|---|
+| `news_opentac.jpg` | `OT/figures/fabricated.jpg` (the fabricated sensors), top 800 px. |
+| `news_tactile_arena.jpg` | `TA/figures/card_footprints.jpg`, first three paws (2D pressure and 3D reconstruction). |
+| `news_iros_2026.jpg` | Frame 20 of `images/lc3axis_handguiding.gif`. |
+| `news_corl_accept.jpg` | Frame 10 of `images/corl2026_umi.gif`. |
+
+## Held back until confirmed public
+
+ACTS Supplementary Videos 8 and 11 are cited in the public arXiv paper, but its video link
+(tinyurl.com/ACTS-videos → JHU SharePoint) asks for a Johns Hopkins login, so they are not yet
+public. Ready-made versions (foam-brain highlight; letter-tracing thumbnail) and a walking-insole
+loop from unpublished data are kept outside the repository; see the review notes.
