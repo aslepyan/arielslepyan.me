@@ -43,7 +43,7 @@ export const imagePaths = {
 
   researchOpenTac: 'images/web/opentac.jpg',
   researchTactileArena: { video: 'images/web/tactile_arena.mp4', poster: 'images/web/tactile_arena.jpg', speed: '66&times; slower', speedCorner: 'tl' },
-  researchAdaptive: { video: 'images/web/acts.mp4', poster: 'images/web/acts.jpg' },
+  researchAdaptive: { video: 'images/web/acts_dart.mp4', poster: 'images/web/acts_dart.jpg', speed: '400&times; slower', speedCorner: 'tl' },
   researchSPTS: 'images/web/spts.jpg',
   researchDTMF: { video: 'images/web/dtmf.mp4', poster: 'images/web/dtmf.jpg', speed: '4.7&times; slower', speedCorner: 'bl' },
   researchReview: 'images/web/review.jpg',
@@ -114,8 +114,8 @@ export const siteContent = {
     items: [
       {
         mediaKey: 'highlightAdaptive',
-        alt: 'Two ball drops onto a tactile skin in slow motion. The raster-scan map stays empty; the adaptive-sampling map shows the impact.',
-        caption: 'Ball impacts recorded with conventional (top) and adaptive (bottom) tactile sampling, shown in 128&times; slow motion.',
+        alt: 'Two ball drops onto a tactile skin. The raster-scan map stays empty; the adaptive-sampling map shows the impact.',
+        caption: 'Ball impacts recorded with conventional (top) and adaptive (bottom) tactile sampling.',
         link: { text: 'Adaptive sampling', url: '#acts' }
       },
       {
@@ -127,7 +127,7 @@ export const siteContent = {
       {
         mediaKey: 'highlightArena',
         alt: 'Overhead video of a rat walking on the tactile floor, with the loaded taxels under each paw highlighted.',
-        caption: 'Paw contacts during rat locomotion, measured with 16,384 tactile sensing elements and shown in 4&times; slow motion.',
+        caption: 'Paw contacts during rat locomotion, measured with 16,384 tactile sensing elements.',
         link: { text: 'TactileArena', url: 'https://tactilearena.github.io/' }
       }
     ]

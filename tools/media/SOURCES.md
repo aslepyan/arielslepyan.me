@@ -19,7 +19,6 @@ public at tactilearena.github.io). Times are seconds into the source.
 | File | Source |
 |---|---|
 | `opentac.jpg` | `OT/photos/skins.jpg`, crop (300, 60, 1420, 900). |
-| `acts.jpg` | ACTS arXiv v3 (public), Fig. 10A–B (page 17, rendered at 200 dpi): the UR5e setup and the cumulative pressure map of the ball tracing "N". The panel letter is blanked. |
 | `spts.jpg` | Front and back photos of the 10×10 Single-Pixel Tactile Skin from the paper figure deck (`J/compressive_tactile_sensor/recon/Figures/SPTS figures.pptx`, media `image44.jpeg` and `image43.jpeg`). Static on purpose: the published supplementary movies pair the physical footage with reconstructions from other recordings, so they are not used as "contact + reconstruction". |
 | `dtmf.mp4` | Drawn by `tools/media/render_dtmf.py` from the paper's robot-press data (`J/DTMF Sensor/Fall 2023/DTMF_all_files/saved_data_ROBOT/tennis_ball_aDTMF.mat`, trial 1): the 32 recorded tone magnitudes at their carrier frequencies (rows blue, columns red), a photo of the 16×16 sensor (paper Fig. 3), and the row × column projection of the magnitudes. About 0.2× real time. |
 | `relacs.mp4` | Rebuilt from the UR5e hardware logs behind ReLACS Fig. 7 (line press, learned sampler, M = 120 of 1,024): sampled taxels (blue, with measured values) and the on-device reconstruction, about 20× slow. |
@@ -47,7 +46,7 @@ public at tactilearena.github.io). Times are seconds into the source.
 
 | File | Source |
 |---|---|
-| `acts.mp4` | ACTS Supplementary Video 11 (`V11_Letter_Tracing.mp4`), 0.3–11.5 s at 1.5×; the video (without its "Drawing: N" label) beside the full tactile map. |
+| `acts_dart.mp4`, `acts_dart.jpg` | ACTS Supplementary Video 7 (`V7_Video_Punching_Slashing_Shooting_Mannequin_Looped.mov`), the NERF-dart shot, 44.334–46.836 s, by `tools/media/make_acts_dart.py`: the high-speed video cropped around the dart beside the adaptive-sampling map and the reconstruction, both cropped to the top-left 20 × 20 taxels where the dart lands. Source timing unchanged; poster at the strongest contact (45.38 s). |
 | `plantar_insoles.mp4` | `J/00_IEEE_Sensors_Gait_Sensing/04_Gait_Sensing/071724_walk_visual.mp4`, 60–68 s, only the left and right insole maps (the joint-angle panels are left out). |
 | `favicon.ico` (site root) | `tools/media/make_favicon.py`: atom 315 of the 400-atom 8×8 K-SVD dictionary learned from tactile data for the ISCAS 2025 demo (`J/iscas_demo/traningData/dictionary1.mat`), viridis colors, drawn pixel-exact at 16, 32 and 48 px. |
 
@@ -62,7 +61,8 @@ Videos shown slower than real time carry a small "N× slower" label, drawn by th
 |---|---|---|
 | `tactile_arena.mp4` | 66× slower | `TA/site_tools/make_sampling.py` writes one board frame per video frame at 15 fps (default start 34.95 s, board 2, 300 frames; the site's frames match a re-render exactly). Those 300 board frames span 0.304 s in `rat4_0224.npz` (mean period 1.012 ms, 988 Hz): 988 / 15 = 65.9. |
 | `hl_arena.mp4` | 4× slower | `TA/site_tools/make_hero.py` default `slow = 0.25`; `hero.mp4` has 336 frames = (36.35 − 33.55 s) / 0.25 × 30 fps. |
-| `hl_xampling.mp4` | 128× slower | The OpenTac Xampling page: "Two 30 cm tennis-ball drops at 128× slow motion". |
+| `hl_xampling.mp4` | 128× slower | The OpenTac Xampling page states 128× slow motion; the loop agrees: the adaptive map updates every 3.85 video frames at 30 fps (996 updates/s × 128 predicts 3.86), and each camera image is held 4 frames (960 frames/s camera). |
+| `acts_dart.mp4` | 400× slower | ACTS methods: the slow-motion camera (Sony RX100 V) recorded at 960 frames/s; in Video 7 each camera frame is held 25 video frames at 59.94 fps (25 / 59.94 × 960 = 400.3), matching the video's own "400X slow motion" title. The tactile panels update together every 39 video frames (1.6 ms). |
 | `dtmf.mp4` | 4.7× slower | `render_dtmf.py` shows frames 362–785 of trial 1 (all_times = 2.5 ms per frame, 1.06 s) over 5.0 s. |
 
-Not labelled: `relacs.mp4` (its log has no timestamps; the per-frame timings suggest roughly 17–31× slower, so no exact factor), `acts.mp4` (Supplementary Video 11 at 1.5×; the speed of Video 11 itself is not documented), and the loops shown in real time or of unknown speed (`hl_opentac.mp4` real time; `corl_demo.mp4`, `lc3axis.mp4`, `plantar_insoles.mp4`, `pcb_watch.mp4`).
+Not labelled: `relacs.mp4` (its log has no timestamps; the per-frame timings suggest roughly 17–31× slower, so no exact factor), and the loops shown in real time or of unknown speed (`hl_opentac.mp4` real time; `corl_demo.mp4`, `lc3axis.mp4`, `plantar_insoles.mp4`, `pcb_watch.mp4`).
