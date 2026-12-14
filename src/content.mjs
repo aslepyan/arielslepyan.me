@@ -374,14 +374,14 @@ export const siteContent = {
         description: 'High-resolution plantar pressure measurements and a Gaussian mixture model estimate 3D lower-limb joint angles in real time for wearable gait analysis.'
       },
       {
-        id: 'fingertips',
-        imageKey: 'researchFingertips',
-        title: 'Biomimetic Fingertips: Friction Modulation Through Surface-Responsive Texture Triggered by Microvibration Sensing',
-        url: 'https://ieeexplore.ieee.org/document/11178177',
-        authors: 'K. Cheng, M. Wang, <strong>A. Slepyan</strong>, and N. Thakor',
+        id: 'first-contact',
+        imageKey: 'researchVibrations',
+        title: 'Vibrations at First Contact Encode Object Stiffness Before Grasp Completion',
+        url: 'https://ieeexplore.ieee.org/document/11060835',
+        authors: 'A. Pimpalkar, <strong>A. Slepyan</strong>, and N. Thakor',
         venue: '<em>IEEE Sensors Letters</em>, 2025',
-        links: [{ text: 'paper', url: 'https://ieeexplore.ieee.org/document/11178177' }],
-        description: 'Inspired by how human fingertips wrinkle when wet, this robotic fingertip uses a piezoelectric vibration sensor to classify the surface it touches (&gt;94% accuracy) and nitinol actuators to wrinkle its silicone skin on demand, increasing friction by up to 66%.'
+        links: [{ text: 'paper', url: 'https://ieeexplore.ieee.org/document/11060835' }],
+        description: 'We estimate an object’s stiffness from vibrations at first contact, before the robot completes its grasp.'
       },
       {
         id: 'snn-compression',
@@ -394,14 +394,14 @@ export const siteContent = {
         description: 'Spiking neural networks compress spiking tactile data (handwritten digits and traced shapes) into low-dimensional latent representations, achieving over 99% compression while keeping over 80% classification accuracy.'
       },
       {
-        id: 'first-contact',
-        imageKey: 'researchVibrations',
-        title: 'Vibrations at First Contact Encode Object Stiffness Before Grasp Completion',
-        url: 'https://ieeexplore.ieee.org/document/11060835',
-        authors: 'A. Pimpalkar, <strong>A. Slepyan</strong>, and N. Thakor',
+        id: 'fingertips',
+        imageKey: 'researchFingertips',
+        title: 'Biomimetic Fingertips: Friction Modulation Through Surface-Responsive Texture Triggered by Microvibration Sensing',
+        url: 'https://ieeexplore.ieee.org/document/11178177',
+        authors: 'K. Cheng, M. Wang, <strong>A. Slepyan</strong>, and N. Thakor',
         venue: '<em>IEEE Sensors Letters</em>, 2025',
-        links: [{ text: 'paper', url: 'https://ieeexplore.ieee.org/document/11060835' }],
-        description: 'We estimate an object’s stiffness from vibrations at first contact, before the robot completes its grasp.'
+        links: [{ text: 'paper', url: 'https://ieeexplore.ieee.org/document/11178177' }],
+        description: 'Inspired by how human fingertips wrinkle when wet, this robotic fingertip uses a piezoelectric vibration sensor to classify the surface it touches (&gt;94% accuracy) and nitinol actuators to wrinkle its silicone skin on demand, increasing friction by up to 66%.'
       },
       {
         id: 'dcc-2025',
