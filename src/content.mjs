@@ -116,7 +116,7 @@ export const siteContent = {
         mediaKey: 'highlightAdaptive',
         alt: 'Two ball drops onto a tactile skin. The raster-scan map stays empty; the adaptive-sampling map shows the impact.',
         caption: 'Ball impacts recorded with conventional (top) and adaptive (bottom) tactile sampling.',
-        link: { text: 'Adaptive sampling', url: '#acts' }
+        link: { text: 'Adaptive sampling', url: 'https://aslepyan.github.io/CompressiveTactileSubsampling/' }
       },
       {
         mediaKey: 'highlightOpenTac',
@@ -284,7 +284,7 @@ export const siteContent = {
         authors: '<strong>A. Slepyan</strong>*, D. Li*, H. Cai, R. McGovern, A. Aug, S. Sankar, T. Tran, and N. Thakor',
         venue: '<em>arXiv preprint</em>, 2024 (revised 2025)',
         award: '<a href="#iscas-demo"><strong>Best Live Demo Award, IEEE ISCAS 2025</strong></a>',
-        links: [{ text: 'arXiv', url: 'https://arxiv.org/abs/2410.13847' }, { text: 'code', url: 'https://github.com/aslepyan/CompressiveTactileSubsampling' }],
+        links: [{ text: 'project page', url: 'https://aslepyan.github.io/CompressiveTactileSubsampling/' }, { text: 'arXiv', url: 'https://arxiv.org/abs/2410.13847' }, { text: 'code', url: 'https://github.com/aslepyan/CompressiveTactileSubsampling' }],
         description: 'Large tactile arrays are typically read one element at a time, which limits most to frame rates below 100 Hz. ACTS measures an adaptively chosen subset of elements and reconstructs the full image with a learned dictionary, reaching 1,000 frames per second on a 1,024-element array (18× faster than raster scanning) and classifying objects within 20 ms of contact.'
       },
       {
